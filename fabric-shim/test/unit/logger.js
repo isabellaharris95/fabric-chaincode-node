@@ -15,7 +15,19 @@ const Logger = rewire('../../../fabric-shim/lib/logger.js');
 
 describe('Logger', () => {
     describe('getLogger', () => {
+
+        let logLevel;
+        before(() => {
+            logLevel = process.env.CORE_CHAINCODE_LOGGING_SHIM;
+        });
+
+        after(() => {
+            process.env.CORE_CHAINCODE_LOGGING_SHIM = logLevel;
+        });
+
         it ('should create a new logger name unknown', () => {
+            process.env.CORE_CHAINCODE_LOGGING_SHIM = null;
+
             const log = Logger.getLogger('unknown name');
 
             expect(log instanceof winston.Logger).to.be.ok;
